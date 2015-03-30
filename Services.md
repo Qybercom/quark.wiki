@@ -30,7 +30,7 @@ In core are defined next service interfaces:
 * `IQuarkPostService` - service with hook on POST request method
 * `IQuarkServiceWithCustomProcessor` - service, with definition of both request and response data processors
 * `IQuarkServiceWithCustomRequestProcessor` - service with definition of request processor
-* `IQuarkServiceWithCustomResponseProcessors` - service with definition of response processor
+* `IQuarkServiceWithCustomResponseProcessor` - service with definition of response processor
 * `IQuarkStrongService` - service with strong control of input data. Only allowed fields will be presented in `$request`
 * `IQuarkServiceWithAccessControl` - service, which allow manipulation of `CORS`
 * `IQuarkSignedAnyService` - `IQuarkAnyService` with check of CSRF token
