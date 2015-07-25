@@ -1,9 +1,59 @@
 Here are listed FAQs and some knowed issues, that are depending of server configuration or client behavior
 
 ***
-
-**A**
+**Q**
 `Warning:  Missing boundary in multipart/form-data POST data in Unknown on line 0`
 
-**Q**
+**A**
 This happens when client send a `multipart/form-data` request to a service through `QuarkFPMEnvironmentProvider` and didn't specify `boundary` parameter in this header. Simple specify that header like `Content-Type: multipart/form-data; boundary=[some_unique_boundary]`
+
+***
+**Q**
+Message in log:
+
+`[fatal] 2015-07-25 10:21:12 Common exception: localhost:27017: $or requires nonempty array
+ at $QUARK_PATH/DataProviders/MongoDB.php:241`
+
+or
+
+`[fatal] 2015-07-25 10:35:23 Common exception: localhost:27017: Can't canonicalize query: BadValue $or needs an array
+ at $QUARK_PATH\DataProviders\MongoDB.php:241`
+
+**A**
+This happens when You try to provide a non-iterative structure for key `$or` in query criteria. For example, criteria below ISN'T valid:
+
+    $criteria = array(
+        '$or' => array(
+                'foo' => 'bar'
+                'a' => 'b'
+        )
+    );
+
+The correct version for this example must be:
+
+    $criteria = array(
+        '$or' => array(
+                array('foo' => 'bar'),
+                array('a' => 'b')
+        )
+    );
+
+Same issue can be with `$and` qualificator.
+Note, that this behavior is a part of MongoDB PHP driver
+
+***
+**Q**
+I'm on Ubuntu OS and have a PHP 5.5.* version. Why my Quark CLI environment increase CPU usage to *very much percentage*?
+
+**A**
+This is a BUG in `usleep()` implementation. Untill March 2015 all worked fine: CPU usage was at 0%-1.5%. Since then usage was increased. On Windows ALL WORKS FINE.
+
+There is a [bug report](https://bugs.php.net/bug.php?id=70130) of that issue
+
+When that behavior was discovered, I have implemented a config option named `Tick()` which set a tick interval for Quark CLI environment. Default value is `10000 microseconds (10 milliseconds, 0.010 seconds)`. That is a value of compromiss between latence/CPU usage.
+
+If You found that this value is not enough for reducing CPU usage, increase is by calling
+
+    $config->Tick(*new tick value*);
+
+In case that You can't affect the CPU usage by using this feature, please send me a report and send a comment to my bug-report above with your PHP version and CPU model.
