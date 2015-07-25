@@ -52,7 +52,7 @@ There is a [bug report](https://bugs.php.net/bug.php?id=70130) of that issue
 
 When that behavior was discovered, I have implemented a config option named `Tick()` which set a tick interval for Quark CLI environment. Default value is `10000 microseconds (10 milliseconds, 0.010 seconds)`. That is a value of compromiss between latence/CPU usage.
 
-If You found that this value is not enough for reducing CPU usage, increase is by calling
+If You found that this value is not enough for reducing CPU usage, increase it by calling
 
     $config->Tick(*new tick value*);
 
