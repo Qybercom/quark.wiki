@@ -57,3 +57,10 @@ If You found that this value is not enough for reducing CPU usage, increase it b
     $config->Tick(*new tick value*);
 
 In case that You can't affect the CPU usage by using this feature, please send me a report and send a comment to my bug-report above with your PHP version and CPU model.
+
+***
+**Q**
+I send a PushNotification on Android device, `Send` return `true`, but notification is not delivered
+
+**A**
+There can be several reasons of that. First of all, check, if You don't have a `from` key in your notification payload. This is a knowing issue, when GCM return `"data" key "from" is a reserved keyword`. Here is [a discussion](https://groups.google.com/d/msg/android-gcm/8gJnBDVcfCo/qwzchxDcYesJ) about this
