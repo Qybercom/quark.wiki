@@ -64,3 +64,10 @@ I send a PushNotification on Android device, `Send` return `true`, but notificat
 
 **A**
 There can be several reasons of that. First of all, check, if You don't have a `from` key in your notification payload. This is a knowing issue, when GCM return `"data" key "from" is a reserved keyword`. Here is [a discussion](https://groups.google.com/d/msg/android-gcm/8gJnBDVcfCo/qwzchxDcYesJ) about this
+
+***
+**Q**
+Why the service `MySuperService` responds on `/mysuper` on Windows, and doesn't responds on Linux?
+
+**A**
+This is a case-sensitive issue on theese platforms. Linux have strong case sensitivity, and Windows not. For this issue is a simple solution: call your service by matched case: `/MySuper`. We work for solving this.
