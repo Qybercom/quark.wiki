@@ -71,3 +71,13 @@ Why the service `MySuperService` responds on `/mysuper` on Windows, and doesn't 
 
 **A**
 This is a case-sensitive issue on theese platforms. Linux have strong case sensitivity, and Windows not. For this issue is a simple solution: call your service by matched case: `/MySuper`. We work for solving this.
+
+
+***
+**Q**
+I have multiple messages like below in terminal\console:
+
+    Warning: date(): It is not safe to rely on the system's timezone settings. You are *required* to use the date.timezone setting or the date_default_timezone_set() function. In case you used any of those methods and you are still getting this warning, you most likely misspelled the timezone identifier. We selected the timezone 'UTC' for now, but please set date.timezone to select your timezone. in D:\dev\quark\Quark.php on line 5933
+
+**A**
+Simple follow specified instructions, set correct default and current timezones in your `php.ini` settings
