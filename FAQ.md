@@ -81,3 +81,11 @@ I have multiple messages like below in terminal\console:
 
 **A**
 Simple follow specified instructions, set correct default and current timezones in your `php.ini` settings
+
+
+***
+**Q**
+Why my app, that uses `Quark` network features, sometimes leak some memory, even there is only basic network feature code?
+
+**A**
+It is caused by some strange bug in `stream_socket_client` php implementation. Sometimes it affects user's code, sometimes not. [Here](https://github.com/swiftmailer/swiftmailer/issues/236) is a user mentioning of that issue. I also tried to wrote a [test](http://pastebin.com/Vdit1abH), but, as was sayed, bugged behavior not usually appears
