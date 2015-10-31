@@ -22,21 +22,25 @@ or
 **A**
 This happens when You try to provide a non-iterative structure for key `$or` in query criteria. For example, criteria below ISN'T valid:
 
-    $criteria = array(
-        '$or' => array(
-                'foo' => 'bar'
-                'a' => 'b'
-        )
-    );
+```php
+$criteria = array(
+    '$or' => array(
+         'foo' => 'bar'
+         'a' => 'b'
+    )
+);
+```
 
 The correct version for this example must be:
 
-    $criteria = array(
-        '$or' => array(
-                array('foo' => 'bar'),
-                array('a' => 'b')
-        )
-    );
+```php
+$criteria = array(
+    $or' => array(
+        array('foo' => 'bar'),
+        array('a' => 'b')
+    )
+);
+```
 
 Same issue can be with `$and` qualificator.
 Note, that this behavior is a part of MongoDB PHP driver
@@ -54,7 +58,9 @@ When that behavior was discovered, I have implemented a config option named `Tic
 
 If You found that this value is not enough for reducing CPU usage, increase it by calling
 
-    $config->Tick(*new tick value*);
+```php
+$config->Tick(/* new tick value */);
+```
 
 In case that You can't affect the CPU usage by using this feature, please send me a report and send a comment to my bug-report above with your PHP version and CPU model.
 
