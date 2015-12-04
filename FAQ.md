@@ -91,6 +91,22 @@ Simple follow specified instructions, set correct default and current timezones 
 
 ***
 **Q**
+I am using `QuarkDate::GMTNow` and discovered memory leak
+
+**A**
+It is a real memory leak. [Here](http://grokbase.com/t/php/php-bugs/092ar223ad/47351-new-memory-leak-in-datetime) is a discussion about this. You can notice that in that discussion target `php` version was `5.2.x`, but this bug also presents in `5.4.x` and `5.6.x`
+
+
+***
+**Q**
+Also a memory leak in a high-load application (network `Data` event fires very often)
+
+**A**
+It is also a memory leak in `stream_get_contents` implementation. I think it is caused by incorrect memory allocation for inner buffers
+
+
+***
+**Q**
 Why my app, that uses `Quark` network features, sometimes leak some memory, even there is only basic network feature code?
 
 **A**
