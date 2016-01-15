@@ -47,6 +47,15 @@ Note, that this behavior is a part of MongoDB PHP driver
 
 ***
 **Q**
+Message in log:
+
+`[fatal] 2016-01-15 21:46:01 Common exception: localhost:27017: Found $id field without a $ref before it, which is invalid.
+ at $QUARK_PATH/DataProviders/MongoDB.php:193`
+
+**A**
+This is happening when You try to save in `MongoDB` a model, which have another `QuarkModel` in tree. In most cases, this mean that You wanted to mark subtree model as `IQuarkLinkedModel` and forgot that. Simple mark subtree model as `IQuarkLinkedModel`
+***
+**Q**
 I'm on Ubuntu OS and have a PHP 5.5.* version. Why my Quark CLI environment increase CPU usage to *very much percentage*?
 
 **A**
