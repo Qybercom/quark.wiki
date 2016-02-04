@@ -100,6 +100,14 @@ Simple follow specified instructions, set correct default and current timezones 
 
 ***
 **Q**
+Why my `stream API \ cluster controller \ async queue \ other network feature` is not available, even if `php` process is working and no errors in log?
+
+**A**
+There is a strange behavior in port availability check during `bind\listen` in `PHP`, when not always port usage is detected. In most cases it affects port usage by same process (e.g. 2 or more php processes with `Quark` network features doesn't seems to be detected). Simply find process(es), which use your port in task manager and terminate it(them) and then restart your app.
+
+
+***
+**Q**
 I am using `QuarkDate::GMTNow` and discovered memory leak
 
 **A**
