@@ -1,11 +1,21 @@
 Here are listed FAQs and some knowed issues, that are depending of server configuration or client behavior
 
+
+***
+**Q**
+Error in response: `Fatal error:  Class '\Foo\BarService' not found in $QUARK_PATH/Quark.php on line 2322`
+
+**A**
+This is usually happens when service' file name is correct, but service' class name not, or service' class name doesn't match file name. Simply make sure they both are correct and identical.
+
+
 ***
 **Q**
 `Warning:  Missing boundary in multipart/form-data POST data in Unknown on line 0`
 
 **A**
 This happens when client send a `multipart/form-data` request to a service through `QuarkFPMEnvironmentProvider` and didn't specify `boundary` parameter in this header. Simple specify that header like `Content-Type: multipart/form-data; boundary=[some_unique_boundary]`
+
 
 ***
 **Q**
@@ -45,6 +55,7 @@ $criteria = array(
 Same issue can be with `$and` qualificator.
 Note, that this behavior is a part of MongoDB PHP driver
 
+
 ***
 **Q**
 Message in log:
@@ -54,6 +65,8 @@ Message in log:
 
 **A**
 This is happening when You try to save in `MongoDB` a model, which have another `QuarkModel` in tree. In most cases, this mean that You wanted to mark subtree model as `IQuarkLinkedModel` and forgot that. Simple mark subtree model as `IQuarkLinkedModel`
+
+
 ***
 **Q**
 I'm on Ubuntu OS and have a PHP 5.5.* version. Why my Quark CLI environment increase CPU usage to *very much percentage*?
@@ -73,6 +86,7 @@ $config->Tick(/* new tick value */);
 
 In case that You can't affect the CPU usage by using this feature, please send me a report and send a comment to my bug-report above with your PHP version and CPU model.
 
+
 ***
 **Q**
 I send a PushNotification on Android device, `Send` return `true`, but notification is not delivered
@@ -86,7 +100,6 @@ Why the service `MySuperService` responds on `/mysuper` on Windows, and doesn't 
 
 **A**
 This is a case-sensitive issue on theese platforms. Linux have strong case sensitivity, and Windows not. For this issue is a simple solution: call your service by matched case: `/MySuper`. We work for solving this.
-
 
 ***
 **Q**
