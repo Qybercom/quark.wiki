@@ -77,6 +77,19 @@ This is happening when You try to save in `MongoDB` a model, which have another 
 
 ***
 **Q**
+Why sometimes my `ViewResources` doesn't added to view output?
+
+**A**
+This usually occures if memory usage passes the memory allocation size specified by config option `Alloc`. This is additional runtime control mechanism. Some time ago it was defaulted by `5 MB`, now it defaults to `10 MB`. You can increase it by calling
+
+```php
+$config->Alloc(/* new alloc value in megabytes*/);
+```
+
+Also, You can completely disable it by specifying `0`.
+
+***
+**Q**
 I'm on Ubuntu OS and have a PHP 5.5.* version. Why my Quark CLI environment increase CPU usage to *very much percentage*?
 
 **A**
@@ -89,7 +102,7 @@ When that behavior was discovered, I have implemented a config option named `Tic
 If You found that this value is not enough for reducing CPU usage, increase it by calling
 
 ```php
-$config->Tick(/* new tick value */);
+$config->Tick(/* new tick value in microseconds*/);
 ```
 
 In case that You can't affect the CPU usage by using this feature, please send me a report and send a comment to my bug-report above with your PHP version and CPU model.
