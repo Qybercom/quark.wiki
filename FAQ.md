@@ -19,6 +19,14 @@ This happens when client send a `multipart/form-data` request to a service throu
 
 ***
 **Q**
+Error in virtual host' log: `PHP Warning:  MongoClient::__construct(): php_network_getaddresses: getaddrinfo failed: Name or service not known`
+
+**A**
+This usually occures when you try to connect to specified MongoDB database with user, that doesn't have enough permissions (even if root). Please, ensure that specified user can connect to specified database.
+
+
+***
+**Q**
 Message in log:
 
 `[fatal] 2015-07-25 10:21:12 Common exception: localhost:27017: $or requires nonempty array
