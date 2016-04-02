@@ -77,6 +77,14 @@ This is happening when You try to save in `MongoDB` a model, which have another 
 
 ***
 **Q**
+Why sometimes I can't see text rendered with `GDTextAction`?
+
+**A**
+In most cases it happens when You set incorrect `font` argument: no such default system font, or unrecognized font file. Make sure that You specified correct font for `GDTextAction`
+
+
+***
+**Q**
 Why sometimes my `ViewResources` doesn't added to view output?
 
 **A**
