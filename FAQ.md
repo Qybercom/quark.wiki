@@ -29,6 +29,25 @@ This usually occures when you try to connect to specified MongoDB database with 
 **Q**
 Message in log:
 
+`[warn] 2016-04-20 16:24:21 [QuarkFile::Upload] The [tmp_name:] or parent dir of [location:/project/root/uploads/some_uploaded_file.ext]. does not exists`
+
+**A**
+This usually happens when you try to upload a file, which size exceeds `uplaod_max_filesize` limit set in `php.ini`.
+
+
+***
+**Q**
+Message in log:
+`[warn] 2016-04-20 16:37:16 [QuarkFile::Upload] Cannot move from [tmp_name:/tmp/phpLwPZo3] to [location:/project/root/uploads/some_uploaded_file.ext]. rename(/tmp/phpLwPZo3,/project/root/uploads/some_uploaded_file.ext): Permission denied`
+
+**A**
+Check out permissions of both project and php tmp directories.
+
+
+***
+**Q**
+Message in log:
+
 `[fatal] 2015-07-25 10:21:12 Common exception: localhost:27017: $or requires nonempty array
  at $QUARK_PATH/DataProviders/MongoDB.php:241`
 
