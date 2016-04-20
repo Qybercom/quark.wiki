@@ -3,7 +3,9 @@ Here are listed FAQs and some knowed issues, that are depending of server config
 
 ***
 **Q**
-Error in response: `Fatal error:  Class '\Foo\BarService' not found in $QUARK_PATH/Quark.php on line 2322`
+Error in response:
+
+`Fatal error:  Class '\Foo\BarService' not found in $QUARK_PATH/Quark.php on line 2322`
 
 **A**
 This is usually happens when service' file name is correct, but service' class name not, or service' class name doesn't match file name. Simply make sure they both are correct and identical.
@@ -19,7 +21,9 @@ This happens when client send a `multipart/form-data` request to a service throu
 
 ***
 **Q**
-Error in virtual host' log: `PHP Warning:  MongoClient::__construct(): php_network_getaddresses: getaddrinfo failed: Name or service not known`
+Error in virtual host' log:
+
+`PHP Warning:  MongoClient::__construct(): php_network_getaddresses: getaddrinfo failed: Name or service not known`
 
 **A**
 This usually occures when you try to connect to specified MongoDB database with user, that doesn't have enough permissions (even if root). Please, ensure that specified user can connect to specified database.
@@ -38,6 +42,7 @@ This usually happens when you try to upload a file, which size exceeds `uplaod_m
 ***
 **Q**
 Message in log:
+
 `[warn] 2016-04-20 16:37:16 [QuarkFile::Upload] Cannot move from [tmp_name:/tmp/phpLwPZo3] to [location:/project/root/uploads/some_uploaded_file.ext]. rename(/tmp/phpLwPZo3,/project/root/uploads/some_uploaded_file.ext): Permission denied`
 
 **A**
