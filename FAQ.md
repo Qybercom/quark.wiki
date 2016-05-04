@@ -101,6 +101,26 @@ This is happening when You try to save in `MongoDB` a model, which have another 
 
 ***
 **Q**
+Message in log:
+
+`[fatal] 2016-05-04 17:20:48 Common exception: zero-length keys are not allowed, did you use $ with double quotes?
+ at $QUARK_PATH/DataProviders/MongoDB.php:260`
+
+**A**
+This is usually happens when You try to query a `MongoDB` collection with a `QuarkDate` or something simillar, which represents an abstraction of data type. The problem is that `PECL` `MongoDB` driver **IS NOT** casting an object to `string`, even if it has a `__toString()` method (for example `QuarkDate`).
+Solution: for all cases - manually cast to string that object; for `QuarkDate` - call one of `DateTime`, `Date`, `Time` or `Format` methods in query array. For example:
+
+```php
+$query = array(
+	'birthday' => array(
+		'$lte' => QuarkDate::GMTNow()->Offset('-18 years')->Date()
+	)
+)
+```
+
+
+***
+**Q**
 Why sometimes I can't see text rendered with `GDTextAction`?
 
 **A**
