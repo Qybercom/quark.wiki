@@ -107,8 +107,8 @@ Message in log:
  at $QUARK_PATH/DataProviders/MongoDB.php:260`
 
 **A**
-This is usually happens when You try to query a `MongoDB` collection with a `QuarkDate` or something simillar, which represents an abstraction of data type. The problem is that `PECL` `MongoDB` driver **IS NOT** casting an object to `string`, even if it has a `__toString()` method (for example `QuarkDate`).
-Solution: for all cases - manually cast to string that object; for `QuarkDate` - call one of `DateTime`, `Date`, `Time` or `Format` methods in query array. For example:
+This is usually happens when You try to query a `MongoDB` collection with an instance of a class with `private` or `protected` fields, for example `QuarkDate` or something simillar, which represents an abstraction of data type. The problem is that `PECL` `MongoDB` driver **IS NOT** understand `private` or `protected` fields in an object, or in case of `QuarkDate` or simillar - **IS NOT** casting an object to `string`, even if it has a `__toString()` method.
+Solution: for all cases - check that given object doesn't have `private` or `protected` fields; for cases with `__toString()` or something simillar - manually cast to string that object; for `QuarkDate` - call one of `DateTime`, `Date`, `Time` or `Format` methods in query array. For example:
 
 ```php
 $query = array(
