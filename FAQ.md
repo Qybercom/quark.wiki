@@ -97,6 +97,20 @@ Message in log:
 
 **A**
 This is happening when You try to save in `MongoDB` a model, which have another `QuarkModel` in tree. In most cases, this mean that You wanted to mark subtree model as `IQuarkLinkedModel` and forgot that. Simple mark subtree model as `IQuarkLinkedModel`
+This can also be happen when You set the `MongoDB` data provider as storage for `Session` and called `Commit` on `Session` object. The main problem is that the `Session` component call `Export` to current `$user`, which **DOES NOT** affect the `_id` field, and the `PECL MongoDB` driver throws an exception of invalid sub-document.
+In that case You can implement `IQuarkModelWithAfterExport` in your authorizable model like this:
+```php
+/**
+ * @param $operation
+ * @param $options
+ *
+ * @return mixed
+ */
+public function AfterExport ($operation, $options) {
+	if ($operation == QuarkModel::OPERATION_EXPORT && isset($options[QuarkModel::OPTION_EXPORT_SUB_MODEL]) && $options[QuarkModel::OPTION_EXPORT_SUB_MODEL])
+		$this->_id = (string)$this->_id;
+}
+```
 
 
 ***
@@ -140,6 +154,7 @@ $config->Alloc(/* new alloc value in megabytes*/);
 
 Also, You can completely disable it by specifying `0`.
 
+
 ***
 **Q**
 I'm on Ubuntu OS and have a PHP 5.5.* version. Why my Quark CLI environment increase CPU usage to *very much percentage*?
@@ -167,12 +182,14 @@ I send a PushNotification on Android device, `Send` return `true`, but notificat
 **A**
 There can be several reasons of that. First of all, check, if You don't have a `from` key in your notification payload. This is a knowing issue, when GCM return `"data" key "from" is a reserved keyword`. Here is [a discussion](https://groups.google.com/d/msg/android-gcm/8gJnBDVcfCo/qwzchxDcYesJ) about this
 
+
 ***
 **Q**
 Why the service `MySuperService` responds on `/mysuper` on Windows, and doesn't responds on Linux?
 
 **A**
 This is a case-sensitive issue on theese platforms. Linux have strong case sensitivity, and Windows not. For this issue is a simple solution: call your service by matched case: `/MySuper`. We work for solving this.
+
 
 ***
 **Q**
