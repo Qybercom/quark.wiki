@@ -1,0 +1,2 @@
+## Introduction
+In this article are described principles of contribution to Quark code base and development of its parts (AuthoriationProviders, DataProviders, Extensions, NetworkTransports nd ViewResources)
