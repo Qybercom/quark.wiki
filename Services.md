@@ -99,6 +99,8 @@ By default, all Quark apps have `QuarkFormIOProcessor` on request and `QuarkHTML
 * `QuarkFPMEnvironment::RESPONSE` = 'Response'
 * `QuarkFPMEnvironment::BOTH` = 'Both'
 
+Also, You can set default request and response filters by calling `QuarkFPMEnvironment->Filter(string $direction, IQuarkIOFilter $filter)`. `$direction` support same values as `Processor` property
+
 ## Best practicies
 * For projects, in which number of services with custom processors is big, it's recommended to set up global default processors
 * Most likely to determine key of `AuthorizationProvider` as const in the app entry point file
