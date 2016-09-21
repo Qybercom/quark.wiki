@@ -85,9 +85,7 @@ Basic set of authorization need implementing of `IQuarkAuthorizableServiceWithAu
 There is also support of "lite" authorization, in case when You only need access to current session, without permission checks: `IQuarkAuthorizableService` with only one method `AuthorizationProvider` (same meaning as in full case)
 
 ## Anti-CSRF protection
-Quark have in-the-box support of anti-CSRF protection. All what You need to do for protecting service - implementation of `IQuarkSigned<HTTP_METHOD>Service`, where `<HTTP_METHOD>` is one of allowed `core` methods
-
-> Note: For now, there are no anti-CSRF protection for WebDAV, because of `developing` status of that mechanism in Quark
+Quark have in-the-box support of anti-CSRF protection. All what You need to do for protecting service - implementation of `IQuarkSigned<HTTP_METHOD>Service`, where `<HTTP_METHOD>` is one of implemented HTTP methods or `Any`. You are able to implement your own HTTP method interfaces, except correlated with `CLI` and `Streams` methods, by creating interface extended from `IQuarkHTTPService`
 
 `IQuarkSigned<HTTP_METHOD>Service` have one method to implement: `SignatureCheckFailedOn<HTTP_METHOD>`, which behave like `AuthorizationFailed`, but in context of CSRF
 
@@ -104,4 +102,4 @@ Also, You can set default request and response filters by calling `QuarkFPMEnvir
 ## Best practicies
 * For projects, in which number of services with custom processors is big, it's recommended to set up global default processors
 * Most likely to determine key of `AuthorizationProvider` as const in the app entry point file
-* For services, which manipulate critical data, it's recommended to implement `IQuarkServiceWithFilter` or its inheitors for defining data filter
+* For services, which manipulate critical data, it's recommended to implement `IQuarkServiceWithFilter` or its inheritors for defining data filter
