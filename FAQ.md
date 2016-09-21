@@ -36,7 +36,7 @@ Message in log:
 `[warn] 2016-04-20 16:24:21 [QuarkFile::Upload] The [tmp_name:] or parent dir of [location:/project/root/uploads/some_uploaded_file.ext]. does not exists`
 
 **A**
-This usually happens when you try to upload a file, which size exceeds `uplaod_max_filesize` limit set in `php.ini`.
+This usually happens when you try to upload a file, which size exceeds `upload_max_filesize` limit set in `php.ini`.
 
 
 ***
