@@ -1,3 +1,10 @@
+## Detailed description of services:
+* [FPM (HTTP) environment](https://github.com/Qybercom/quark/wiki/Services.FPM)
+* [CLI environment](https://github.com/Qybercom/quark/wiki/Services.CLI)
+* [Stream environment](https://github.com/Qybercom/quark/wiki/Services.Streams)
+
+> All HTTP-methods hooks and some stream hooks accept `QuarkDTO $request` as first argument and `QuarkSession $session` as second
+
 ## Introduction
 In this article are described principles of Services in Quark.
 * Name convention
@@ -7,8 +14,6 @@ In this article are described principles of Services in Quark.
 * Anti-CSRF protection
 * Service configuration
 * Best practicies
-
-> All HTTP-methods hooks accept `QuarkDTO $request` as first argument and `QuarkSession $session` as second
 
 ## Name convention
 Name convention requires that all services need to match the rule:
@@ -23,20 +28,30 @@ Filenames of services must be formed as service' class name + `.php`. E.g.: `Ind
 In core are defined next service interfaces:
 
 * `IQuarkService` - generic service interface used for type checking
-* `IQuarkAuthorizableService` - service with authorization control
-* `IQuarkAuthorizableLiteService` - service with supporting of authorization
+* `IQuarkAuthorizableService` - service with supporting of authorization
+* `IQuarkAuthorizableServiceWithAuthentication` - service with authorization control
 * `IQuarkAnyService` - service with hook on any request method
 * `IQuarkGetService` - service with hook on GET request method
 * `IQuarkPostService` - service with hook on POST request method
 * `IQuarkServiceWithCustomProcessor` - service, with definition of both request and response data processors
 * `IQuarkServiceWithCustomRequestProcessor` - service with definition of request processor
 * `IQuarkServiceWithCustomResponseProcessor` - service with definition of response processor
-* `IQuarkStrongService` - service with strong control of input data. Only allowed fields will be presented in `$request`
+* `IQuarkServiceWithFilter` - service, with definition of both request and response data filters
+* `IQuarkServiceWithRequestFilter` - service with definition of request filter
+* `IQuarkServiceWithResponseFilter` - service with definition of response filter
 * `IQuarkServiceWithAccessControl` - service, which allow manipulation of `CORS`
 * `IQuarkSignedAnyService` - `IQuarkAnyService` with check of CSRF token
 * `IQuarkSignedGetService` - `IQuarkGetService` with check of CSRF token
 * `IQuarkSignedPostService` - `IQuarkPostService` with check of CSRF token
 * `IQuarkTask` - special kind of service, which represent CLI command
+* `IQuarkScheduledTask` - same as `IQuarkTask`, but with ability of controlling running criteria, when entire app is started in CLI in event loop
+* `IQuarkAsyncTask` - same as `IQuarkTask`, but with additional ability of calling it from async-API
+* `IQuarkApplicationStartTask` - a special kind of service, which called when entire app is started in CLI event loop
+* `IQuarkStream` - service with hook on a stream-based calling from a client (e.g. over TCP, WebSocket or any other non-fpm connection)
+* `IQuarkStreamNetwork` - service with hook on a stream-based calling from internal app network (more about clustering see in `Streams` section)
+* `IQuarkStreamConnect` - service with hook on client connection event
+* `IQuarkStreamClose` - service with hook on client disconnection event
+* `IQuarkStreamUnknown` - service, wich will be invoked when stream environment doesn't recognized called service over the stream
 
 ## Routing
 In contrast of many other frameworks, routing in Quark is based on native service location in filesystem.
@@ -62,12 +77,12 @@ Service caller try to call maximal available service by this path. If there is c
 All "virtual" path components in request (for example /user/`MyName`), are present in `$request` object and accessible by ->Route() method
 
 ## Authorization
-Basic set of authorization need implementing of `IQuarkAuthorizableService` methods:
-* `AuthorizationProvider` - return `string` key of registered in `index.php` auth provider
-* `AuthorizationCriteria` - return `bool` value, computed of result of business logic
-* `AuthorizationFailed` - return `mixed` value, which be continued to data processor in case of authorization failure
+Basic set of authorization need implementing of `IQuarkAuthorizableServiceWithAuthentication` methods:
+* `AuthorizationProvider` - return `string` key of registered auth provider
+* `AuthorizationCriteria` - return `bool` or `mixed` value, computed of result of business logic. In case when returned value `!==true`, it will be passed as `$criteria` parameter in `AuthorizationFailed` method
+* `AuthorizationFailed` - return `mixed` value, which will be passed to data processor in case of authorization failure
 
-There is also support of "lite" authorization, in case when You only need access to current session, without permission checks: `IQuarkAuthorizableLiteService` with only one method `AuthorizationProvider` (same value as in full case)
+There is also support of "lite" authorization, in case when You only need access to current session, without permission checks: `IQuarkAuthorizableService` with only one method `AuthorizationProvider` (same meaning as in full case)
 
 ## Anti-CSRF protection
 Quark have in-the-box support of anti-CSRF protection. All what You need to do for protecting service - implementation of `IQuarkSigned<HTTP_METHOD>Service`, where `<HTTP_METHOD>` is one of allowed `core` methods
@@ -76,15 +91,15 @@ Quark have in-the-box support of anti-CSRF protection. All what You need to do f
 
 `IQuarkSigned<HTTP_METHOD>Service` have one method to implement: `SignatureCheckFailedOn<HTTP_METHOD>`, which behave like `AuthorizationFailed`, but in context of CSRF
 
-> Note: The implementation of this interface only enables support of anti-CSRF. You need to pass `_signature` request parameter, which contains valid CSRF session token. `QuarkView` component has built-in support of easy transmission of that parameter (in most cases in forms) by calling `echo $this->Signature();` in view
+> Note: The implementation of this interface only enables support of anti-CSRF. You need to pass `_s` request parameter, which contains valid CSRF session token. `QuarkView` component has built-in support of easy transmission of that parameter (in most cases in forms) by calling `echo $this->Signature();` in view
 
 ## Service configuration
-By default, all Quark apps have `QuarkFormIOProcessor` on request and `QuarkHTMLIOProcessor` on response, but there is config method to change global default request and response processors `QuarkConfig->Processor(string $direction, IQuarkIOProcessor $processor)`. `$direction` support values:
-* `QuarkConfig::REQUEST` = '_processorRequest'
-* `QuarkConfig::RESPONSE` = '_processorResponse'
-* `QuarkConfig::BOTH` = '_processorBoth'
+By default, all Quark apps have `QuarkFormIOProcessor` on request and `QuarkHTMLIOProcessor` on response, but there is config method in `QuarkFPMEnvironment` to change default request and response processors `QuarkFPMEnvironment->Processor(string $direction, IQuarkIOProcessor $processor)`. `$direction` support values:
+* `QuarkFPMEnvironment::REQUEST` = 'Request'
+* `QuarkFPMEnvironment::RESPONSE` = 'Response'
+* `QuarkFPMEnvironment::BOTH` = 'Both'
 
 ## Best practicies
 * For projects, in which number of services with custom processors is big, it's recommended to set up global default processors
-* Most likely to determine key of `AuthorizationProvider` as const in the `index.php`
-* For services, which manipulate critical data, it's recommended to implement `IQuarkStrongService` for defining data filter
+* Most likely to determine key of `AuthorizationProvider` as const in the app entry point file
+* For services, which manipulate critical data, it's recommended to implement `IQuarkServiceWithFilter` or its inheitors for defining data filter
